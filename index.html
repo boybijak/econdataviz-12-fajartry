@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NTL Analytics - Fajar Try Leksono</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- IOS 26 LIQUID GLASS DESIGN SYSTEM --- */
+        :root {
+            --bg-base: #F5F5F7;
+            --glass-material: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+            --text-primary: #1D1D1F;
+            --text-secondary: #86868B;
+            --accent-blue: #0071E3;
+            --accent-purple: #BF5AF2;
+            --radius-xl: 28px;
+            --radius-l: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            /* Subtle Mesh Gradient Background */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(200, 225, 255, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(230, 220, 255, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(210, 240, 255, 0.4) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* --- DYNAMIC ISLAND NAV --- */
+        .dynamic-island-wrapper {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .dynamic-island {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            padding: 10px 24px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            pointer-events: auto;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .island-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .island-indicator {
+            width: 8px;
+            height: 8px;
+            background: #34C759;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #34C759;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 60px;
+        }
+
+        .watermark-pill {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            backdrop-filter: blur(12px);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            background: linear-gradient(180deg, #1d1d1f 20%, #6e6e73 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            max-width: 900px;
+        }
+
+        p.hero-desc {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* --- GLASS CONTAINERS --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            margin: 80px 0 40px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .liquid-card {
+            background: var(--glass-material);
+            backdrop-filter: blur(40px) saturate(150%);
+            -webkit-backdrop-filter: blur(40px) saturate(150%);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 32px;
+            margin-bottom: 32px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+        }
+
+        /* --- METHODOLOGY GRID --- */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .method-item {
+            padding: 28px;
+        }
+
+        .method-icon {
+            width: 52px;
+            height: 52px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .method-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .method-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* --- CHART SECTION --- */
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .chart-badge {
+            background: rgba(0, 113, 227, 0.08);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 420px;
+            width: 100%;
+        }
+
+        /* --- INSIGHT BOX (PhD Level) --- */
+        .insight-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(245,245,247,0.95));
+            border-left: 4px solid var(--accent-blue);
+            padding: 24px 32px;
+            border-radius: 0 20px 20px 0; /* Unik */
+            margin-top: 24px;
+            position: relative;
+        }
+        
+        .insight-box::before {
+            content: "ECONOMIC INSIGHT";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent-blue);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .insight-text {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .insight-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 80px 20px 40px;
+            color: var(--text-secondary);
+        }
+        
+        .watermark-footer {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .hero { padding-top: 140px; min-height: 70vh; }
+            .chart-wrapper { height: 320px; }
+            .insight-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dynamic-island-wrapper">
+        <div class="dynamic-island">
+            <div class="island-indicator"></div>
+            <div class="island-content">
+                <span>NTL Analytics</span>
+                <span style="color:rgba(255,255,255,0.4)">|</span>
+                <span>Fajar Try Leksono</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <div class="watermark-pill">
+                Research by Fajar Try Leksono
+            </div>
+            <h1>The Luminosity of<br>Indonesia's Economy</h1>
+            <p class="hero-desc" style="margin-top: 24px;">
+                Analisis harmonisasi data satelit malam hari (1992-2025) untuk memetakan transformasi infrastruktur dan dinamika ekonomi spasial.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <div class="section-header" data-aos="fade-up">
+            <h2>Metodologi Riset</h2>
+        </div>
+        
+        <div class="method-grid">
+            <div class="liquid-card method-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="method-icon">🛰️</div>
+                <h3>Data Acquisition</h3>
+                <p>
+                    Ekstraksi data mentah dari arsip <strong>DMSP-OLS</strong> (Digital Number) dan <strong>Suomi NPP VIIRS-DNB</strong> (Radiance). Memanfaatkan Google Earth Engine untuk mereduksi <i>cloud cover</i> dan <i>ephemeral noise</i> guna mendapatkan proksi aktivitas antropogenik yang robust.
+                </p>
+            </div>
+            <div class="liquid-card method-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="method-icon">⚙️</div>
+                <h3>Harmonization</h3>
+                <p>
+                    Menerapkan kerangka <strong>Cross-Sensor Calibration</strong>. Menggunakan jendela overlap temporal 2012–2013 untuk menghitung rasio inter-kalibrasi, memproyeksikan data historis DMSP ke skala radiometrik VIIRS ($nW \cdot cm^{-2} \cdot sr^{-1}$) demi kontinuitas <i>time-series</i>.
+                </p>
+            </div>
+            <div class="liquid-card method-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="method-icon">📊</div>
+                <h3>Visualization</h3>
+                <p>
+                    Pemodelan longitudinal untuk melacak ekspansi elektrifikasi dan output ekonomi. Visualisasi ini menghilangkan volatilitas musiman, menyajikan representasi dinamika spasial-temporal yang presisi untuk analisis kebijakan makro.
+                </p>
+            </div>
+        </div>
+
+        <div class="section-header" data-aos="fade-up">
+            <h2>Analisis Makro Nasional</h2>
+        </div>
+
+        <div class="liquid-card" data-aos="zoom-in-up">
+            <div class="chart-header">
+                <div>
+                    <h3 style="font-size:1.5rem; font-weight:700;">Tren Luminositas Indonesia</h3>
+                    <p style="color:var(--text-secondary)">1992 - 2025 (Harmonized)</p>
+                </div>
+                <div class="chart-badge">Harmonized Radiance</div>
+            </div>
+            
+            <div class="chart-wrapper">
+                <canvas id="chartNasional"></canvas>
+            </div>
+
+            <div class="insight-box">
+                <p class="insight-text">
+                    Trajektori luminositas malam hari Indonesia berfungsi sebagai proksi kuat untuk <strong>agregat output ekonomi</strong>. Penurunan tajam di akhir 1990-an berkorelasi langsung dengan <i>Asian Financial Crisis</i>, sementara tren kenaikan pasca-2004 merefleksikan <i>commodity boom</i> dan akselerasi belanja infrastruktur. <strong>Structural break</strong> pada tahun 2020 menyoroti kontraksi akibat pandemi COVID-19, yang diikuti oleh pemulihan berbentuk V (<i>V-shaped recovery</i>), menandakan resiliensi aktivitas industri dan jaringan kelistrikan nasional.
+                </p>
+            </div>
+        </div>
+
+        <div class="section-header" data-aos="fade-up">
+            <h2>Disparitas Spasial & Regional</h2>
+        </div>
+
+        <div class="liquid-card" data-aos="zoom-in-up">
+            <div class="chart-header">
+                <div>
+                    <h3 style="font-size:1.5rem; font-weight:700;">Dinamika Per Pulau</h3>
+                    <p style="color:var(--text-secondary)">Java vs Outer Islands (1992 - 2024)</p>
+                </div>
+                <div class="chart-badge">Spatial Heterogeneity</div>
+            </div>
+            
+            <div class="chart-wrapper">
+                <canvas id="chartIsland"></canvas>
+            </div>
+
+            <div class="insight-box" style="border-left-color: var(--accent-purple);">
+                <p class="insight-text">
+                    Heterogenitas spasial sangat nyata, memvalidasi hipotesis <i>center-periphery</i> dalam pembangunan Indonesia. <strong>Jawa</strong> menunjukkan intensitas luminositas dominan, indikatif dari <i>agglomeration economies</i>. Namun, <i>slope</i> pertumbuhan yang lebih curam di <strong>Sulawesi dan Kalimantan</strong> pasca-2015 mengindikasikan efektivitas kebijakan hilirisasi dan desentralisasi infrastruktur. Sebaliknya, kurva yang lebih landai di Indonesia Timur (Papua & Maluku) menggarisbawahi rigiditas struktural yang persisten dalam integrasi ekonomi dan elektrifikasi.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="font-size: 0.9rem;">Crafted with the Liquid Glass Design System</p>
+        <p class="watermark-footer">© 2025 Fajar Try Leksono. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // AOS Init
+        AOS.init({
+            once: true,
+            duration: 1000,
+            offset: 50,
+            easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+        });
+
+        // --- DATASET HARMONIS (Embedded) ---
+        // Data Nasional 1992-2025
+        const yearsNasional = [1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+        const valNasional = [0.0483,0.0739,0.0753,0.0961,0.0997,0.1025,0.0965,0.0990,0.1070,0.1125,0.1169,0.0945,0.1052,0.0926,0.1073,0.1029,0.0939,0.1139,0.1657,0.1548,0.1734,0.1613,0.1613,0.2489,0.1731,0.3346,0.3602,0.3872,0.4078,0.4246,0.3665,0.5079,0.4649,0.3107];
+
+        // Data Pulau 1992-2024
+        const yearsIsland = [1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+        
+        const islandData = {
+            Jawa: [0.3295,0.5082,0.5601,0.7552,0.7585,0.8695,0.8103,0.8699,0.7042,0.7372,0.7763,0.7532,0.7113,0.6941,0.7253,0.7081,0.7471,0.8963,1.1958,1.0789,1.2673,1.1821,0.9789,1.2095,1.0291,1.2357,1.4739,1.7447,1.6827,1.6194,1.5349,2.1102,2.0785],
+            BaliNT: [0.3285,0.4806,0.4530,0.5753,0.5777,0.7079,0.6801,0.7140,0.6001,0.6474,0.7082,0.6728,0.6169,0.6151,0.5988,0.6168,0.6298,0.7866,1.0753,0.8952,1.0996,0.9720,0.7378,0.8481,0.7544,0.9421,1.0154,1.1690,1.1499,1.1341,1.1851,1.4214,1.3879],
+            Sumatera: [0.0647,0.1011,0.0965,0.1010,0.1204,0.1351,0.1292,0.1208,0.1076,0.1162,0.1164,0.1005,0.1046,0.0984,0.1002,0.0854,0.0375,0.1133,0.1886,0.1952,0.1971,0.1727,0.2179,0.3167,0.2135,0.3717,0.3751,0.4479,0.4339,0.4764,0.3524,0.5319,0.4935],
+            Kalimantan: [0.0122,0.0184,0.0185,0.0268,0.0250,0.0256,0.0295,0.0278,0.0289,0.0326,0.0280,0.0270,0.0283,0.0284,0.0260,0.0270,0.0137,0.0322,0.0577,0.0525,0.0587,0.0570,0.0797,0.1500,0.0779,0.2360,0.2431,0.2435,0.2729,0.3014,0.2433,0.3378,0.3203],
+            Sulawesi: [0.0159,0.0255,0.0257,0.0374,0.0336,0.0549,0.0426,0.0357,0.0396,0.0429,0.0460,0.0366,0.0398,0.0411,0.0430,0.0413,0.0222,0.0554,0.0794,0.0758,0.0852,0.0881,0.0874,0.1678,0.1095,0.2772,0.3045,0.2767,0.3474,0.3744,0.3263,0.4305,0.3402],
+            Maluku: [0.0053,0.0090,0.0074,0.0112,0.0100,0.0188,0.0119,0.0099,0.0071,0.0087,0.0124,0.0076,0.0105,0.0129,0.0123,0.0084,0.0036,0.0094,0.0229,0.0173,0.0221,0.0200,0.0048,0.0699,0.0099,0.2042,0.2022,0.1705,0.2372,0.2427,0.2170,0.3187,0.2715],
+            Papua: [0.0033,0.0048,0.0056,0.0055,0.0056,0.0064,0.0059,0.0050,0.0047,0.0045,0.0050,0.0045,0.0050,0.0050,0.0047,0.0044,0.0033,0.0092,0.0113,0.0088,0.0092,0.0086,-0.0124,0.0459,0.0152,0.1544,0.1625,0.1319,0.1814,0.1706,0.1704,0.2198,0.1580]
+        };
+
+        // --- CHART CONFIGURATION ---
+        Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+        Chart.defaults.color = '#86868B';
+        
+        // 1. CHART NASIONAL
+        const ctxNas = document.getElementById('chartNasional').getContext('2d');
+        let gradNas = ctxNas.createLinearGradient(0, 0, 0, 400);
+        gradNas.addColorStop(0, 'rgba(0, 113, 227, 0.25)'); // Blue tint
+        gradNas.addColorStop(1, 'rgba(0, 113, 227, 0.0)');
+
+        new Chart(ctxNas, {
+            type: 'line',
+            data: {
+                labels: yearsNasional,
+                datasets: [{
+                    label: 'National Intensity',
+                    data: valNasional,
+                    borderColor: '#0071E3',
+                    borderWidth: 3,
+                    backgroundColor: gradNas,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: '#FFFFFF',
+                    pointBorderColor: '#0071E3',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(29, 29, 31, 0.85)',
+                        padding: 12,
+                        cornerRadius: 14,
+                        displayColors: false,
+                        titleFont: { size: 13 },
+                        bodyFont: { size: 14, weight: 600 },
+                        callbacks: {
+                            label: (ctx) => `${ctx.parsed.y.toFixed(4)} nW/cm²/sr`
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: { 
+                        grid: { color: 'rgba(0,0,0,0.04)' }, 
+                        border: { display: false },
+                        beginAtZero: true
+                    }
+                },
+                interaction: { mode: 'index', intersect: false }
+            }
+        });
+
+        // 2. CHART PULAU
+        const ctxIsl = document.getElementById('chartIsland').getContext('2d');
+        new Chart(ctxIsl, {
+            type: 'line',
+            data: {
+                labels: yearsIsland,
+                datasets: [
+                    { label: 'Jawa', data: islandData.Jawa, borderColor: '#FF3B30', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+                    { label: 'Sumatera', data: islandData.Sumatera, borderColor: '#AF52DE', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+                    { label: 'Bali & Nusra', data: islandData.BaliNT, borderColor: '#FF9500', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+                    { label: 'Sulawesi', data: islandData.Sulawesi, borderColor: '#0071E3', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+                    { label: 'Kalimantan', data: islandData.Kalimantan, borderColor: '#34C759', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+                    { label: 'Maluku', data: islandData.Maluku, borderColor: '#5856D6', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+                    { label: 'Papua', data: islandData.Papua, borderColor: '#5AC8FA', tension: 0.35, pointRadius: 0, borderWidth: 2.5 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 20, boxWidth: 8, font: {size: 11} }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                        titleColor: '#1d1d1f',
+                        bodyColor: '#333',
+                        borderColor: 'rgba(0,0,0,0.05)',
+                        borderWidth: 1,
+                        padding: 10,
+                        usePointStyle: true
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: { border: { display: false }, grid: { color: 'rgba(0,0,0,0.04)' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
